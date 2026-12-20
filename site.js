@@ -99,7 +99,7 @@ function setText(id, text) {
 // in its embed code). Until an ID is filled in, that feature stays off
 // and the site works exactly as before.
 var AGAR_FORMS = {
-  report: '',      // "Calculator Report" form: first name, email, hidden report_link + report_type
+  report: '2eAj658e88jigbacTdao',      // "Calculator Report" form: first name, email, hidden report_link + report_type
   newsletter: ''   // "Monthly Retirement Note" form: first name, email
 };
 var GHL_FORM_URL = 'https://api.leadconnectorhq.com/widget/form/';
