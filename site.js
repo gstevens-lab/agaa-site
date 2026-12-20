@@ -81,3 +81,86 @@ function setText(id, text) {
   form.addEventListener('input', calc);
   calc();
 })();
+
+// Chat widget: load 30 seconds after the page opens so it doesn't pop up on arrival
+(function () {
+  setTimeout(function () {
+    var s = document.createElement('script');
+    s.src = 'https://widgets.leadconnectorhq.com/loader.js';
+    s.setAttribute('data-resources-url', 'https://widgets.leadconnectorhq.com/chat-widget/loader.js');
+    s.setAttribute('data-widget-id', '6abc263bb9739b9592ab30f6');
+    s.async = true;
+    document.body.appendChild(s);
+  }, 30000);
+})();
+
+// ---------------------------------------------------------------
+// GHL form IDs. Paste each form's ID here (the part after /widget/form/
+// in its embed code). Until an ID is filled in, that feature stays off
+// and the site works exactly as before.
+var AGAR_FORMS = {
+  report: '',      // "Calculator Report" form: first name, email, hidden report_link + report_type
+  newsletter: ''   // "Monthly Retirement Note" form: first name, email
+};
+var GHL_FORM_URL = 'https://api.leadconnectorhq.com/widget/form/';
+
+// Calculator report gate: headline number stays on screen, the details go by email
+(function () {
+  if (!AGAR_FORMS.report) return;
+  var gates = document.querySelectorAll('.report-gate');
+  if (!gates.length) return;
+
+  function reportLink(type) {
+    var p = new URLSearchParams();
+    p.set('type', type);
+    if (type === 'gap') {
+      p.set('need', num('g-need')); p.set('ss', num('g-ss')); p.set('ss2', num('g-ss2'));
+      p.set('pension', num('g-pension')); p.set('other', num('g-other')); p.set('years', num('g-years'));
+    } else {
+      p.set('amount', num('cd-amount')); p.set('cd', num('cd-rate')); p.set('myga', num('myga-rate'));
+      p.set('years', num('cd-years')); p.set('tax', num('cd-tax'));
+    }
+    return 'https://askgregaboutretirement.com/report?' + p.toString();
+  }
+
+  Array.prototype.forEach.call(gates, function (gate) {
+    var type = gate.getAttribute('data-report');
+    var calc = gate.closest('.calc');
+    if (calc) calc.classList.add('is-gated');
+    gate.hidden = false;
+    var btn = gate.querySelector('.gate-open');
+    var holder = gate.querySelector('.gate-form');
+    btn.addEventListener('click', function () {
+      var q = new URLSearchParams();
+      q.set('report_link', reportLink(type));
+      q.set('report_type', type === 'gap' ? 'Income gap' : 'CD vs MYGA');
+      holder.innerHTML = '';
+      var f = document.createElement('iframe');
+      f.src = GHL_FORM_URL + AGAR_FORMS.report + '?' + q.toString();
+      f.style.height = '460px';
+      f.title = 'Email me my full report';
+      holder.appendChild(f);
+      btn.textContent = 'Update with my latest numbers';
+    });
+    // If they change their numbers after opening the form, let them refresh it
+    if (calc) calc.addEventListener('input', function () {
+      if (holder.firstChild) btn.textContent = 'Update with my latest numbers';
+    });
+  });
+})();
+
+// Newsletter signup blocks (footer band and blog posts)
+(function () {
+  if (!AGAR_FORMS.newsletter) return;
+  var spots = document.querySelectorAll('[data-newsletter]');
+  Array.prototype.forEach.call(spots, function (spot) {
+    var f = document.createElement('iframe');
+    f.src = GHL_FORM_URL + AGAR_FORMS.newsletter;
+    f.style.height = spot.getAttribute('data-height') || '230px';
+    f.title = "Greg's monthly retirement note";
+    f.loading = 'lazy';
+    spot.appendChild(f);
+    var box = spot.closest('[data-newsletter-box]');
+    if (box) box.hidden = false;
+  });
+})();

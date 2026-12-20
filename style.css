@@ -309,3 +309,21 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--brass); out
 .guide-box h3{margin-top:0}
 .video-grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .video-grid h3{margin:12px 0 4px}
+
+/* Calculator report gate */
+.calc.is-gated .result-row.gated { display: none; }
+.report-gate { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(241,217,168,.35); }
+.report-gate .gate-title { color: #fff; font-weight: 600; font-size: 17px; margin: 0 0 6px; }
+.report-gate .gate-text { font-size: 14.5px; margin: 0 0 12px; }
+.report-gate .gate-form iframe { width: 100%; border: none; border-radius: 6px; background: #fff; margin-top: 12px; }
+/* Newsletter signup */
+.newsletter { background: var(--pine-dark, #1d3329); color: #EDE7D9; padding: 34px 0; }
+.newsletter .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: center; }
+.newsletter h3 { color: #fff; margin: 0 0 6px; }
+.newsletter p { margin: 0; font-size: 15px; }
+.newsletter iframe { width: 100%; border: none; border-radius: 6px; background: #fff; }
+.blog-signup { background: var(--cream, #F7F3EA); border: 1px solid #E5DCC8; border-radius: 10px; padding: 22px; margin: 28px 0; }
+.blog-signup h3 { margin: 0 0 6px; }
+.blog-signup p { margin: 0 0 12px; font-size: 15px; }
+.blog-signup iframe { width: 100%; border: none; border-radius: 6px; }
+@media (max-width: 760px) { .newsletter .wrap { grid-template-columns: 1fr; } }

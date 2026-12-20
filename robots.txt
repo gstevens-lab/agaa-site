@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /thank-you
+Disallow: /report
 Sitemap: https://askgregaboutretirement.com/sitemap.xml
